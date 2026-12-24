@@ -2,9 +2,11 @@
 
 # Default day if not specified
 day ?= 01
+# Default year if not specified
+year ?= 2026
 
 run-python:
-	python3 2025/python/day$(day).py
+	python3 $(year)/python/day$(day).py
 
 run-rust:
-	cd 2025/rust && cargo run --bin day$(day)
+	cd $(year)/rust && cargo run --bin day$(day)

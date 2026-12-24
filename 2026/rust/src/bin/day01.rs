@@ -1,7 +1,7 @@
+use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 use std::collections::HashMap;
 use std::fs;
-use std::cmp::Reverse;
 
 fn main() {
     let input = fs::read_to_string("../inputs/day01.txt").expect("Failed to read input file");
@@ -60,6 +60,4 @@ fn main() {
         .map(|&(_, line)| line.parse::<usize>().unwrap())
         .product();
     println!("Product of bottom three counts: {bottom_product}");
-
-
 }

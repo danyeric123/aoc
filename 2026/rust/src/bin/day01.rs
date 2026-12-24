@@ -1,6 +1,6 @@
-use std::fs;
-use std::collections::HashMap;
 use std::collections::BinaryHeap;
+use std::collections::HashMap;
+use std::fs;
 
 fn main() {
     let input = fs::read_to_string("../inputs/day01.txt").expect("Failed to read input file");
@@ -11,7 +11,7 @@ fn main() {
     // Count occurrences of each line and then
     // use a heap to efficiently find the top three most common lines
     let mut line_counts: HashMap<&str, usize> = HashMap::new();
-    
+
     for line in lines {
         *line_counts.entry(line).or_insert(0) += 1;
     }
@@ -29,10 +29,13 @@ fn main() {
         }
     }
     for (count, line) in &top_three {
-        println!("{}: {}", line, count);
+        println!("{line}: {count}");
     }
 
     // multiply the counts of the top three lines
-    let product: usize = top_three.iter().map(|&(count, _)| count).product();
-    println!("Product of top three counts: {}", product);
+    let product: usize = top_three
+        .iter()
+        .map(|&(_, line)| line.parse::<usize>().unwrap())
+        .product();
+    println!("Product of top three counts: {product}");
 }

@@ -7,3 +7,7 @@ edition = "2024"
 pedantic = { level = "warn", priority = -1 }
 
 [dependencies]
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+rstest = "0.29.1"

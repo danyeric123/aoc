@@ -10,6 +10,8 @@ fn main() {
     // Find the number of squares formed by the trees
     let square_count = count_squares(&trees);
     println!("Number of squares: {square_count}");
+    let rotated_count = count_rotated_squares(&trees);
+    println!("Number of rotated squares: {rotated_count}");
 }
 
 fn parse(input: &str) -> HashSet<Pos> {
@@ -41,7 +43,6 @@ fn count_squares(trees: &HashSet<Pos>) -> usize {
         .sum()
 }
 
-#[allow(unused)]
 fn count_rotated_squares(trees: &HashSet<Pos>) -> usize {
     let mut count = 0;
     for &(r1, c1) in trees {

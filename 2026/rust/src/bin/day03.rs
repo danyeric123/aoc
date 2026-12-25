@@ -20,7 +20,7 @@ fn parse(input: &str) -> HashSet<Pos> {
             line.bytes()
                 .enumerate()
                 .filter(|&(_, b)| b == b'#')
-                .map(move |(c, _)| (r as i32, c as i32))
+                .map(move |(c, _)| (i32::try_from(r).unwrap(), i32::try_from(c).unwrap()))
         })
         .collect()
 }
@@ -41,14 +41,15 @@ fn count_squares(trees: &HashSet<Pos>) -> usize {
         .sum()
 }
 
+#[allow(unused)]
 fn count_rotated_squares(trees: &HashSet<Pos>) -> usize {
     let mut count = 0;
     for &(r1, c1) in trees {
         for &(r2, c2) in trees {
             let (dr, dc) = (r2 - r1, c2 - c1);
-            
+
             if !(dr > 0 && dc >= 0) {
-              continue;
+                continue;
             }
 
             let (r3, c3) = (r1 - dc, c1 + dr);
@@ -67,19 +68,28 @@ mod tests {
 
     #[test]
     fn full_grid() {
-        assert_eq!(count_squares(&parse("#####\n#####\n#####\n#####\n#####")), 30);
+        assert_eq!(
+            count_squares(&parse("#####\n#####\n#####\n#####\n#####")),
+            30
+        );
     }
 
     #[test]
     fn every_other_cell() {
         // four 2-wide squares plus one 4-wide square
-        assert_eq!(count_squares(&parse("#.#.#\n.....\n#.#.#\n.....\n#.#.#")), 5);
+        assert_eq!(
+            count_squares(&parse("#.#.#\n.....\n#.#.#\n.....\n#.#.#")),
+            5
+        );
     }
 
     #[test]
     fn corners_only() {
         // interior doesn't matter, only the four corners
-        assert_eq!(count_squares(&parse("#...#\n.....\n.....\n.....\n#...#")), 1);
+        assert_eq!(
+            count_squares(&parse("#...#\n.....\n.....\n.....\n#...#")),
+            1
+        );
     }
 
     #[test]
@@ -131,7 +141,10 @@ mod tests {
     #[test]
     fn rotated_square() {
         // a tilted square: edge step (1, 3)
-        assert_eq!(count_rotated_squares(&parse(".#...\n....#\n.....\n#....\n...#.")), 1);
+        assert_eq!(
+            count_rotated_squares(&parse(".#...\n....#\n.....\n#....\n...#.")),
+            1
+        );
     }
 
     #[test]
@@ -148,7 +161,9 @@ mod tests {
     #[test]
     fn rotated_large_tilt() {
         assert_eq!(
-            rotated(&["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."]),
+            rotated(&[
+                "....#..", ".......", "#......", ".......", "......#", ".......", "..#...."
+            ]),
             1
         );
     }
@@ -157,7 +172,9 @@ mod tests {
     fn rotated_lattice() {
         // four small, one medium (tilted), one large
         assert_eq!(
-            rotated(&["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"]),
+            rotated(&[
+                "#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"
+            ]),
             6
         );
     }
@@ -165,7 +182,9 @@ mod tests {
     #[test]
     fn rotated_tilted_lattice() {
         assert_eq!(
-            rotated(&["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."]),
+            rotated(&[
+                "..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."
+            ]),
             6
         );
     }
